@@ -1,0 +1,17 @@
+---
+- name: Nom descriptif du Play
+  hosts: webservers                    # Groupe d'hôtes
+  become: yes                         # Escalade privilèges
+  gather_facts: yes                   # Collecter facts (défaut)
+  tasks:                              # Liste des tâches
+    - name: Tâche 1 - Installation
+      apt:
+        name: nginx
+        state: latest
+        update_cache: yes
+
+    - name: Tâche 2 - Service
+      service:
+        name: nginx
+        state: started
+        enabled: yes
